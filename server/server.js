@@ -9,6 +9,7 @@ import authRouter from "./routes/authRoutes.js";
 import dishRouter from "./routes/dishRoutes.js";
 import orderRouter from "./routes/orderRoutes.js";
 import reviewRouter from "./routes/reviewRoutes.js";
+
 // تحميل متغيرات البيئة
 dotenv.config();
 
@@ -31,15 +32,19 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/dishes", dishRouter);
 app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/reviews", reviewRouter);
+
 // مسار تجريبي للتأكد من عمل السيرفر
 app.get("/", (req, res) => {
   res.send("API is running for Nafas Restaurant...");
 });
 
-const PORT = process.env.PORT || 5000;
+// تعديل خاص بـ Vercel: السيرفر لا يحتاج listen في بيئة الإنتاج السحابية
+if (process.env.NODE_ENV !== "production") {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running locally on port ${PORT}`);
+  });
+}
 
-app.listen(PORT, () => {
-  console.log(
-    `🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`,
-  );
-});
+// السطر الجوهري لعمل الباك إند على Vercel
+export default app;
