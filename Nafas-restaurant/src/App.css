@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* =====================
+   Theme Variables
+===================== */
+:root {
+  /* اللايت مود: خليت النص رمادي دافئ غامق جداً عشان يليق مع البيج */
+  --color-bg: #f4ebd0;
+  --color-text: #202020; /* أسود صريح للايت مود */
+  --color-primary: #bc4a3c;
+  --color-border: rgba(27, 48, 34, 0.1);
+  --color-footer-bg: #1b3022;
+  direction: rtl;
+  font-family: "Cairo", sans-serif;
+}
+
+html.dark {
+  /* الدارك مود: تباين عالي وراحة للعين */
+  --color-bg: #0f172a;
+  --color-text: #f8fafc; /* أبيض ناصع للدارك مود عشان الكلام يظهر */
+  --color-primary: #e76f51;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-footer-bg: #020617;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  transition:
+    background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =====================
+   The "Saye3" Animations
+===================== */
+
+/* دخول ناعم للعناصر */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* حركة الرفع الاحترافية عند الهوفر */
+.hover-lift {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* أنيميشن بسيط للزراير */
+.btn-bounce {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-bounce:active {
+  transform: scale(0.92);
+}
+
+/* تحسين السكرول بار */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+}
