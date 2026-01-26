@@ -11,14 +11,19 @@
       "config": { "distDir": "dist" }
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/api/(.*)",
-      "destination": "server/server.js"
+      "src": "/api/(.*)",
+      "dest": "server/server.js"
     },
     {
-      "source": "/(.*)",
-      "destination": "Nafas-restaurant/$1"
+      "src": "/assets/(.*)",
+      "dest": "Nafas-restaurant/assets/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "Nafas-restaurant/$1",
+      "check": true
     }
   ]
 }
