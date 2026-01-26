@@ -26,7 +26,7 @@ export const dishApi = createApi({
     // 2. جلب طبق واحد بالتفصيل
     getDish: builder.query<{ status: string; data: { dish: Dish } }, string>({
       query: (id) => `/dishes/${id}`,
-      providesTags: (result, error, id) => [{ type: "Dish", id }],
+      providesTags: (_result, _, id) => [{ type: "Dish", id }],
     }),
 
     // 3. جلب إحصائيات المستخدم (للداشبورد)

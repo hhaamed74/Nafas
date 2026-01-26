@@ -22,7 +22,7 @@ const Success: React.FC = () => {
   // 1. جلب بيانات السلة قبل حذفها
   const cart = useSelector((state: RootState) => state.cart);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const [createOrder, { isLoading, isSuccess }] = useCreateOrderMutation();
+  const [createOrder, { isLoading }] = useCreateOrderMutation();
 
   // استخدام useRef لمنع تكرار الطلب بسبب الـ StrictMode في React
   const hasCreatedOrder = useRef(false);
