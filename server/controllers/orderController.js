@@ -159,7 +159,6 @@ export const getAdminStats = async (req, res) => {
 };
 export const getAllOrders = async (req, res) => {
   try {
-    // جلب الطلبات مع عمل populate لبيانات المستخدم (الاسم والإيميل)
     const orders = await Order.find()
       .populate("user", "name email")
       .sort("-createdAt");
