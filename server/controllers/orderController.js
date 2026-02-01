@@ -159,7 +159,6 @@ export const getAdminStats = async (req, res) => {
 };
 export const getAllOrders = async (req, res) => {
   try {
-    // جلب الطلبات مع عمل populate لبيانات المستخدم (الاسم والإيميل)
     const orders = await Order.find()
       .populate("user", "name email")
       .sort("-createdAt");
@@ -204,3 +203,5 @@ export const updateOrderStatus = async (req, res) => {
     res.status(400).json({ status: "fail", message: err.message });
   }
 };
+
+// Backend upload not working
